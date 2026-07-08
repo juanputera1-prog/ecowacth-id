@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Judul di tab browser sudah diganti -->
+    <title>www.EcoWatch.id</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .bg-mint { background-color: #f2f9f6; }
+        .text-emerald-dark { color: #064e3b; }
+        .bg-emerald-dark { background-color: #064e3b; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased font-sans">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-recycle"></i>
+                </div>
+                <!-- Nama brand di navbar sudah diganti -->
+                <span class="font-bold text-xl text-emerald-900 tracking-tight">www.EcoWatch.id</span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- User Profile / Login Button State -->
+                <div id="nav-user-zone" class="flex items-center">
+                    <button id="open-login-btn" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-100 px-4 py-2 rounded-xl hover:bg-emerald-100 transition mr-1">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk
+                    </button>
+                </div>
+
+                <button id="menu-btn" class="p-2 rounded-lg bg-gray-100 text-emerald-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden max-w-4xl mx-auto px-4 pb-4">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-4 flex flex-col gap-3 font-medium text-gray-700">
+                <a href="#tentang" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">Tentang</a>
+                <a href="#masalah" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">Masalah</a>
+                <a href="#fitur" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">Fitur</a>
+                <a href="#cara-kerja" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">Cara Kerja</a>
+                <a href="#laporan" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">Laporan</a>
+                <a href="#dashboard" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">Dashboard</a>
+                <a href="#pemetaan" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">Pemetaan</a>
+                <a href="#edukasi" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">Edukasi</a>
+                <a href="#faq" class="hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition">FAQ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTERACTIVE AUTH MODAL (LOGIN / REGISTER / FORGOT PASSWORD) -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-gray-100 relative animate-in fade-in zoom-in-95 duration-200">
+            <!-- Close Button -->
+            <button id="close-login-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-200 transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <!-- Logo & Brand Header -->
+            <div class="text-center mb-5">
+                <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white mx-auto mb-2">
+                    <i class="fa-solid fa-recycle text-lg"></i>
+                </div>
+                <h3 id="modal-title" class="text-xl font-bold text-gray-900">Selamat Datang</h3>
+                <!-- Deskripsi modal login sudah diganti -->
+                <p id="modal-subtitle" class="text-gray-400 text-xs mt-0.5">Silakan masuk ke akun www.EcoWatch.id simulasi Anda</p>
+            </div>
+
+            <!-- VIEW 1: LOGIN FORM -->
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Masuk Sebagai</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="border border-emerald-600 bg-emerald-50/50 p-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition select-none" id="role-user-label">
+                            <input type="radio" name="loginRole" id="roleUser" value="Masyarakat" checked class="accent-emerald-700">
+                            <span class="text-xs font-bold text-emerald-950">Masyarakat</span>
+                        </label>
+                        <label class="border border-gray-200 bg-gray-50 p-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition select-none" id="role-admin-label">
+                            <input type="radio" name="loginRole" id="roleAdmin" value="Admin Pengawas" class="accent-emerald-700">
+                            <span class="text-xs font-medium text-gray-600">Admin</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Email / Nama Pengguna</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 text-xs">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input type="text" id="loginUsername" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl pl-9 pr-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Contoh: budi@gmail.com atau admin">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Kata Sandi</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 text-xs">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="loginPassword" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl pl-9 pr-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Masukkan kata sandi bebas">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs pt-1">
+                    <label class="flex items-center gap-1.5 text-gray-500 cursor-pointer">
+                        <input type="checkbox" class="rounded accent-emerald-700"> Ingat saya
+                    </label>
+                    <button type="button" id="to-forgot-btn" class="text-emerald-700 font-medium hover:underline focus:outline-none">Lupa Sandi?</button>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-800 text-white font-bold text-sm py-3.5 rounded-xl hover:bg-emerald-950 transition mt-2 shadow-lg shadow-emerald-800/10">
+                    Masuk Sekarang
+                </button>
+
+                <div class="mt-4 text-center text-xs text-gray-400">
+                    Belum punya akun? <button type="button" id="to-register-btn" class="text-emerald-700 font-bold hover:underline focus:outline-none">Daftar di sini</button>
+                </div>
+            </form>
+
+            <!-- VIEW 2: REGISTER FORM (HIDDEN BY DEFAULT) -->
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Nama Lengkap</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 text-xs">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="regName" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl pl-9 pr-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Contoh: Andi Wijaya">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Alamat Email</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 text-xs">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input type="email" id="regEmail" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl pl-9 pr-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Contoh: andi@gmail.com">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Kata Sandi Baru</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 text-xs">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="regPassword" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl pl-9 pr-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Buat kata sandi baru">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Konfirmasi Kata Sandi</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 text-xs">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </span>
+                        <input type="password" id="regConfirmPassword" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl pl-9 pr-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Ulangi kata sandi baru">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-800 text-white font-bold text-sm py-3.5 rounded-xl hover:bg-emerald-950 transition mt-2 shadow-lg shadow-emerald-800/10">
+                    Daftar Akun Baru
+                </button>
+
+                <div class="mt-4 text-center text-xs text-gray-400">
+                    Sudah memiliki akun? <button type="button" id="back-to-login-from-reg" class="text-emerald-700 font-bold hover:underline focus:outline-none">Masuk di sini</button>
+                </div>
+            </form>
+
+            <!-- VIEW 3: FORGOT PASSWORD FORM (HIDDEN BY DEFAULT) -->
+            <form id="forgotForm" class="space-y-4 hidden">
+                <p class="text-xs text-gray-500 leading-relaxed bg-amber-50 border border-amber-100 p-3 rounded-xl">
+                    <i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> Masukkan alamat email terdaftar Anda. Kami akan mengirimkan tautan untuk memulihkan akses akun simulasi Anda.
+                </p>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Alamat Email Terdaftar</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400 text-xs">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input type="email" id="forgotEmail" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl pl-9 pr-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Contoh: user@gmail.com">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-800 text-white font-bold text-sm py-3.5 rounded-xl hover:bg-emerald-950 transition mt-2 shadow-lg shadow-emerald-800/10">
+                    Kirim Tautan Pemulihan
+                </button>
+
+                <div class="mt-4 text-center text-xs text-gray-400">
+                    Ingat kata sandi Anda? <button type="button" id="back-to-login-from-forgot" class="text-emerald-700 font-bold hover:underline focus:outline-none">Kembali Masuk</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="tentang" class="bg-mint pt-12 pb-16 px-4">
+        <div class="max-w-2xl mx-auto text-left">
+            <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-full mb-6 border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Prototype PKM-KC Berbasis Website
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-emerald-950 leading-tight tracking-tight mb-4">
+                Pantau, Laporkan, <br>dan Cegah <span class="text-emerald-600">Sampah Sembarangan</span>
+            </h1>
+            <p class="text-gray-600 text-sm md:text-base mb-8 leading-relaxed">
+                www.EcoWatch.id adalah prototype website pelaporan dan monitoring sampah sembarangan berbasis partisipasi masyarakat. Sistem ini membantu mendokumentasikan lokasi kejadian, foto bukti, dan status tindak lanjut secara lebih mudah dan terstruktur.
+            </p>
+            <div class="flex flex-wrap gap-3 mb-10">
+                <a href="#laporan" class="bg-emerald-700 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-lg shadow-emerald-700/20 hover:bg-emerald-800 transition">
+                    Laporkan Sekarang
+                </a>
+                <a href="#cara-kerja" class="bg-white border border-gray-200 text-emerald-800 font-semibold text-sm px-5 py-3 rounded-xl hover:bg-gray-50 transition">
+                    Lihat Cara Kerja
+                </a>
+            </div>
+
+            <!-- TENTANG ECOWATCH CARD -->
+            <div class="bg-emerald-900 text-white p-6 rounded-3xl shadow-xl mb-6">
+                <span class="text-amber-400 font-bold tracking-wider text-xs block mb-2 uppercase">Tentang Project</span>
+                <h3 class="text-xl font-bold mb-3">Apa Itu www.EcoWatch.id?</h3>
+                <p class="text-emerald-100 text-xs md:text-sm leading-relaxed mb-4">
+                    www.EcoWatch.id merupakan prototype website yang dirancang untuk membantu masyarakat melaporkan kejadian pembuangan sampah sembarangan secara cepat, mudah, dan terdokumentasi.
+                </p>
+                <p class="text-emerald-100 text-xs md:text-sm leading-relaxed">
+                    Melalui sistem ini, pengguna dapat mengirimkan laporan berisi lokasi kejadian, kategori sampah, deskripsi singkat, serta foto sebagai bukti pendukung.
+                </p>
+            </div>
+
+            <!-- Warning Toast Simulation -->
+            <div class="bg-gray-900 text-white p-4 rounded-xl flex items-start gap-3 text-xs shadow-xl">
+                <i class="fa-solid fa-circle-exclamation text-amber-400 text-base mt-0.5"></i>
+                <div>
+                    <p class="font-medium">Pemberitahuan Sistem</p>
+                    <p class="text-gray-400 mt-0.5">Website ini merupakan prototype untuk demonstrasi konsep dan belum terhubung dengan sistem pelaporan resmi pemerintah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MASALAH LINGKUNGAN SECTION -->
+    <section id="masalah" class="py-16 px-4 max-w-2xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl font-bold text-emerald-950 mb-2">Masalah Lingkungan yang Masih Sering Terjadi</h2>
+            <p class="text-gray-500 text-xs md:text-sm">Kondisi nyata di lapangan yang melatarbelakangi pengembangan sistem www.EcoWatch.id.</p>
+        </div>
+
+        <div class="space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4 items-start">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm shrink-0">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Sampah Sembarangan Sulit Dipantau</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Banyak titik pembuangan sampah liar tidak terdata dengan baik sehingga sulit dipantau secara rutin.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4 items-start">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Pelaporan Masih Manual</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Masyarakat sering tidak memiliki media pelaporan yang praktis ketika menemukan kejadian di lapangan.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4 items-start">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm shrink-0">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Bukti Tidak Terdokumentasi</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Tanpa foto, lokasi, dan deskripsi, laporan sering sulit diverifikasi atau ditindaklanjuti.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4 items-start">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Kesadaran Lingkungan Perlu Ditingkatkan</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Sebagian masyarakat belum memahami dampak buruk membuang sampah sembarangan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FITUR UTAMA SECTION -->
+    <section id="fitur" class="py-16 px-4 bg-mint">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-emerald-700 font-bold tracking-wider text-xs block mb-2 uppercase">Fitur Utama</span>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Solusi Digital untuk Lingkungan yang Lebih Bersih</h2>
+                <p class="text-gray-500 text-xs leading-relaxed">Sistem ini menggabungkan form laporan online, dokumentasi foto, peta titik rawan, dashboard monitoring, status laporan, dan edukasi lingkungan dalam satu prototype website.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm"><i class="fa-solid fa-file-invoice"></i></div>
+                    <h3 class="font-bold text-gray-900 text-sm">Form Laporan Online</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Pengguna dapat mengisi laporan kejadian pembuangan sampah melalui form digital yang sederhana.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm"><i class="fa-solid fa-camera"></i></div>
+                    <h3 class="font-bold text-gray-900 text-sm">Upload Foto Bukti</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Foto digunakan sebagai dokumentasi visual agar laporan lebih jelas dan mudah diverifikasi.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-sm"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3 class="font-bold text-gray-900 text-sm">Peta Titik Rawan</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Menampilkan simulasi titik lokasi rawan pembuangan sampah sembarangan.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm"><i class="fa-solid fa-chart-simple"></i></div>
+                    <h3 class="font-bold text-gray-900 text-sm">Dashboard Monitoring</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Ringkasan laporan divisualisasikan agar proses pemantauan menjadi lebih mudah.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-sm"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 class="font-bold text-gray-900 text-sm">Status Laporan</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Setiap laporan memiliki status yang transparan: masuk, diproses, atau selesai.</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-sm"><i class="fa-solid fa-book-open"></i></div>
+                    <h3 class="font-bold text-gray-900 text-sm">Edukasi Lingkungan</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Berisi informasi singkat tentang dampak sampah dan ajakan menjaga kebersihan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARA KERJA SECTION -->
+    <section id="cara-kerja" class="py-16 px-4 max-w-2xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl font-bold text-emerald-950 mb-3">Bagaimana Sistem Bekerja?</h2>
+            <p class="text-gray-500 text-xs md:text-sm">Alur dibuat sederhana agar mudah dipahami masyarakat dan relevan untuk demonstrasi prototype PKM-KC.</p>
+        </div>
+
+        <div class="space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Temukan Kejadian</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Masyarakat menemukan lokasi pembuangan sampah sembarangan di sekitar lingkungan.</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Isi Form</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Pengguna mengisi lokasi, kategori sampah, deskripsi, dan dokumentasi foto.</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Laporan Masuk</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Laporan masuk ke dashboard monitoring sebagai data hasil.</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shrink-0">4</div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Monitoring</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Admin memantau laporan berdasarkan lokasi, kategori, dan status.</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shrink-0">5</div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Edukasi</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Data laporan digunakan untuk edukasi, pencegahan, dan kesadaran lingkungan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM LAPORAN SECTION -->
+    <section id="laporan" class="py-16 px-4 bg-gray-100">
+        <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-200">
+            <span class="text-emerald-700 font-bold tracking-wider text-xs block mb-2">DEMO LAPORAN</span>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Laporkan Sampah Sembarangan</h2>
+            <p class="text-gray-500 text-xs mb-6 leading-relaxed">Gunakan form berikut untuk mengirim simulasi laporan. Data pada prototype ini digunakan sebagai contoh alur kerja sistem.</p>
+            
+            <form id="reportForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Nama Pelapor</label>
+                    <input type="text" id="reporterName" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Contoh: Budi Santoso">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Lokasi Kejadian</label>
+                    <input type="text" id="incidentLocation" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Contoh: Jalan Merdeka, dekat taman kota">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Kategori Sampah</label>
+                    <select id="wasteCategory" class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition">
+                        <option>Sampah Plastik</option>
+                        <option>Sampah Organik</option>
+                        <option>Sampah Rumah Tangga</option>
+                        <option>Sampah Campuran</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Deskripsi Kejadian</label>
+                    <textarea id="incidentDesc" rows="3" required class="w-full text-sm border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-600 focus:bg-white transition" placeholder="Contoh: Terdapat tumpukan sampah di pinggir jalan dan belum dibersihkan..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Upload Foto Bukti</label>
+                    <input type="file" class="w-full text-xs text-gray-500 border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                </div>
+                <button type="submit" class="w-full bg-emerald-800 text-white font-bold text-sm py-3.5 rounded-xl hover:bg-emerald-950 transition mt-2">
+                    Kirim Laporan
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DASHBOARD MONITORING SECTION -->
+    <section id="dashboard" class="py-16 px-4 max-w-2xl mx-auto">
+        <span class="text-emerald-700 font-bold tracking-wider text-xs block mb-2">DASHBOARD</span>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Dashboard Monitoring</h2>
+        <p class="text-gray-500 text-xs mb-6">Dashboard ini menampilkan simulasi data laporan pembuangan sampah sembarangan.</p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                <span class="text-gray-400 text-xs font-bold block mb-1">Total Laporan Simulasi</span>
+                <span id="totalCount" class="text-2xl font-black text-emerald-950">124</span>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                <span class="text-gray-400 text-xs font-bold block mb-1">Titik Rawan</span>
+                <span class="text-2xl font-black text-rose-600">18</span>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                <span class="text-gray-400 text-xs font-bold block mb-1">Laporan Diproses</span>
+                <span id="processPercent" class="text-2xl font-black text-amber-600">86%</span>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                <span class="text-gray-400 text-xs font-bold block mb-1">Kategori Sampah</span>
+                <span class="text-2xl font-black text-sky-600">3</span>
+            </div>
+        </div>
+
+        <!-- Monitoring Table -->
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-400 font-bold uppercase border-b border-gray-100">
+                            <th class="p-3">Lokasi</th>
+                            <th class="p-3">Kategori</th>
+                            <th class="p-3 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-gray-100 font-medium text-gray-700">
+                        <tr>
+                            <td class="p-3">Jalan Merdeka</td>
+                            <td class="p-3 text-gray-400">Sampah Plastik</td>
+                            <td class="p-3 text-right"><span class="bg-amber-50 text-amber-700 px-2 py-1 rounded-md text-[10px] font-bold">Diproses</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3">Area Pasar</td>
+                            <td class="p-3 text-gray-400">Sampah Campuran</td>
+                            <td class="p-3 text-right"><span class="bg-blue-50 text-blue-700 px-2 py-1 rounded-md text-[10px] font-bold">Masuk</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3">Dekat Sungai</td>
+                            <td class="p-3 text-gray-400">Sampah Rumah Tangga</td>
+                            <td class="p-3 text-right"><span class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded-md text-[10px] font-bold">Selesai</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3">Taman Kota</td>
+                            <td class="p-3 text-gray-400">Sampah Organik</td>
+                            <td class="p-3 text-right"><span class="bg-amber-50 text-amber-700 px-2 py-1 rounded-md text-[10px] font-bold">Diproses</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-3 bg-gray-50 border-t border-gray-100 text-[10px] text-gray-400 text-center">
+                Data berikut merupakan simulasi untuk kebutuhan prototype.
+            </div>
+        </div>
+    </section>
+
+    <!-- PEMETAAN SECTION -->
+    <section id="pemetaan" class="py-16 px-4 bg-mint">
+        <div class="max-w-2xl mx-auto">
+            <span class="text-emerald-700 font-bold tracking-wider text-xs block mb-2 text-center redistributed uppercase">PEMETAAN</span>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Peta Titik Rawan Sampah</h2>
+            <p class="text-gray-500 text-xs mb-8 text-center leading-relaxed">Peta ini menampilkan simulasi titik lokasi yang sering menjadi area pembuangan sampah sembarangan. Fitur ini membantu pengelola lingkungan memahami area prioritas.</p>
+            
+            <!-- Map Simulation Box Component -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-gray-100 max-w-sm mx-auto">
+                <span class="text-gray-400 text-[10px] font-bold tracking-wider block mb-1 uppercase">Peta Titik Rawan</span>
+                <h4 class="text-base font-bold text-gray-900 mb-4">4 lokasi perlu dipantau</h4>
+                <div class="grid grid-cols-6 grid-rows-6 gap-2 bg-slate-50 border border-slate-100 p-4 rounded-2xl relative aspect-square">
+                    <!-- Dots Map -->
+                    <div class="absolute top-[25%] left-[20%] w-3 h-3 rounded-full bg-rose-500 shadow-lg shadow-rose-500/50 animate-ping"></div>
+                    <div class="absolute top-[25%] left-[20%] w-3 h-3 rounded-full bg-rose-500 border-2 border-white shadow"></div>
+
+                    <div class="absolute top-[65%] left-[45%] w-3 h-3 rounded-full bg-emerald-500 border-2 border-white shadow"></div>
+                    <div class="absolute top-[40%] left-[65%] w-3 h-3 rounded-full bg-orange-500 border-2 border-white shadow"></div>
+                    <div class="absolute top-[30%] left-[75%] w-3 h-3 rounded-full bg-blue-500 border-2 border-white shadow"></div>
+                    
+                    <!-- Decorative grid items -->
+                    <div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div>
+                    <div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div>
+                    <div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div>
+                    <div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div>
+                    <div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div>
+                    <div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div><div class="border border-gray-200/40 rounded"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUKASI SECTION -->
+    <section id="edukasi" class="py-16 px-4 max-w-2xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-emerald-700 font-bold tracking-wider text-xs block mb-2 uppercase">Edukasi</span>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Edukasi Lingkungan</h2>
+            <p class="text-gray-500 text-xs leading-relaxed">Sistem tidak hanya menerima laporan, tetapi juga mendorong perubahan perilaku melalui informasi edukatif yang mudah dipahami.</p>
+        </div>
+
+        <div class="grid gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-start gap-4">
+                <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl text-sm"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Dampak Sampah Sembarangan</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Dapat menyebabkan bau tidak sedap, pencemaran tanah, penyumbatan drainase, dan risiko penyakit.</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-start gap-4">
+                <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl text-sm"><i class="fa-solid fa-recycle"></i></div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Pentingnya Memilah Sampah</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Memilah sampah organik, anorganik, dan residu membantu pengelolaan sampah menjadi lebih efektif.</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-start gap-4">
+                <div class="p-2.5 bg-yellow-50 text-yellow-600 rounded-xl text-sm"><i class="fa-solid fa-users"></i></div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Peran Masyarakat</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Lingkungan bersih bergantung pada kebiasaan masyarakat membuang sampah pada tempatnya.</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-start gap-4">
+                <div class="p-2.5 bg-rose-50 text-rose-600 rounded-xl text-sm"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                    <h3 class="font-bold text-gray-900 text-sm mb-1">Laporkan Titik Rawan</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">Pelaporan titik rawan membantu menciptakan sistem monitoring lingkungan yang lebih baik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-16 px-4 bg-mint">
+        <div class="max-w-2xl mx-auto">
+            <span class="text-emerald-700 font-bold tracking-wider text-xs block mb-2 text-center uppercase">FAQ</span>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Pertanyaan Umum</h2>
+            <p class="text-gray-500 text-xs mb-8 text-center">Beberapa penjelasan penting tentang batasan dan fungsi prototype.</p>
+            
+            <div class="space-y-3">
+                <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full p-4 text-left font-bold text-xs text-gray-900 flex justify-between items-center focus:outline-none">
+                        Apa itu www.EcoWatch.id?
+                        <i class="fa-solid fa-minus text-emerald-700 text-xs transition-transform"></i>
+                    </button>
+                    <div class="faq-content p-4 text-xs text-gray-500 border-t border-gray-50 leading-relaxed">
+                        www.EcoWatch.id adalah prototype website untuk pelaporan dan monitoring pembuangan sampah sembarangan berbasis prinsip partisipasi masyarakat.
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full p-4 text-left font-bold text-xs text-gray-900 flex justify-between items-center focus:outline-none">
+                        Apakah website ini sudah menjadi sistem resmi?
+                        <i class="fa-solid fa-plus text-emerald-700 text-xs transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden p-4 text-xs text-gray-500 border-t border-gray-50 leading-relaxed">
+                        Belum, sistem ini sepenuhnya dikembangkan sebagai purwarupa konsep (prototype) demonstrasi tugas program PKM-KC.
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full p-4 text-left font-bold text-xs text-gray-900 flex justify-between items-center focus:outline-none">
+                        Apakah laporan langsung masuk ke pemerintah?
+                        <i class="fa-solid fa-plus text-emerald-700 text-xs transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden p-4 text-xs text-gray-500 border-t border-gray-50 leading-relaxed">
+                        Tidak, pada tahap prototype ini, data laporan yang dikirimkan hanya masuk ke dashboard simulasi internal sebagai bahan demonstrasi sistem alur kerja.
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full p-4 text-left font-bold text-xs text-gray-900 flex justify-between items-center focus:outline-none">
+                        Apakah data pelapor aman?
+                        <i class="fa-solid fa-plus text-emerald-700 text-xs transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden p-4 text-xs text-gray-500 border-t border-gray-50 leading-relaxed">
+                        Ya, seluruh data yang diinput ke form ini hanya disimpan sementara pada memori lokal browser simulasi demi keamanan privasi.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER PENCEGAHAN DIGITAL -->
+    <section class="p-4 max-w-2xl mx-auto bg-mint">
+        <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 text-white rounded-3xl p-6 shadow-xl">
+            <h3 class="text-xl font-bold mb-2">Dukung Lingkungan Bersih dengan Pelaporan Digital</h3>
+            <p class="text-emerald-100 text-xs leading-relaxed mb-6">Sistem mengintegrasikan teknologi sederhana yang dapat membantu mendeteksi dan memantau titik-titik tumpukan pembuangan sampah liar secara berkala.</p>
+            <a href="#laporan" class="inline-block bg-white text-emerald-900 text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-emerald-50 transition">Coba Demo Laporan</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white pt-12 pb-6 px-4 border-t border-slate-800">
+        <div class="max-w-2xl mx-auto flex flex-col gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-recycle"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight">www.EcoWatch.id</span>
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed">Prototype website monitoring dan pelaporan pembuangan sampah sembarangan berbasis partisipasi masyarakat.</p>
+            
+            <hr class="border-slate-800">
+
+            <div class="text-xs">
+                <h4 class="font-bold text-gray-300 mb-2">Info Project</h4>
+                <p class="text-gray-400">Program: PKM-KC</p>
+                <p class="text-gray-400">Nama Tim: [Nama Tim PKM]</p>
+                <p class="text-gray-400">Kampus: [Nama Kampus]</p>
+                <p class="text-gray-400">Tahun: 2026</p>
+            </div>
+
+            <hr class="border-slate-800">
+
+            <div class="text-[11px] text-gray-500 text-center">
+                © 2026 www.EcoWatch.id. Prototype untuk demonstrasi konsep PKM-KC. <br> Bersama kami, laporkan sampah sembarangan dan dukung lingkungan yang lebih bersih.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // --- 1. MULTI-VIEW AUTH MODAL LOGIC ---
+        const loginModal = document.getElementById('login-modal');
+        const openLoginBtn = document.getElementById('open-login-btn');
+        const closeLoginBtn = document.getElementById('close-login-btn');
+        
+        // Forms Views
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const forgotForm = document.getElementById('forgotForm');
+        
+        // Titles & Subtitles
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+
+        // Navigation Elements
+        const toRegisterBtn = document.getElementById('to-register-btn');
+        const toForgotBtn = document.getElementById('to-forgot-btn');
+        const backToLoginFromReg = document.getElementById('back-to-login-from-reg');
+        const backToLoginFromForgot = document.getElementById('back-to-login-from-forgot');
+
+        // Nav user zone container
+        const navUserZone = document.getElementById('nav-user-zone');
+
+        // Helper function to switch views
+        function switchAuthView(viewName) {
+            loginForm.classList.add('hidden');
+            registerForm.classList.add('hidden');
+            forgotForm.classList.add('hidden');
+
+            if (viewName === 'login') {
+                loginForm.classList.remove('hidden');
+                modalTitle.innerText = "Selamat Datang";
+                modalSubtitle.innerText = "Silakan masuk ke akun www.EcoWatch.id simulasi Anda";
+            } else if (viewName === 'register') {
+                registerForm.classList.remove('hidden');
+                modalTitle.innerText = "Daftar Akun";
+                modalSubtitle.innerText = "Lengkapi formulir untuk membuat akun baru";
+            } else if (viewName === 'forgot') {
+                forgotForm.classList.remove('hidden');
+                modalTitle.innerText = "Pulihkan Akun";
+                modalSubtitle.innerText = "Bantuan pemulihan akses akun Anda";
+            }
+        }
+
+        // Trigger Switch Events
+        toRegisterBtn.addEventListener('click', () => switchAuthView('register'));
+        toForgotBtn.addEventListener('click', () => switchAuthView('forgot'));
+        backToLoginFromReg.addEventListener('click', () => switchAuthView('login'));
+        backToLoginFromForgot.addEventListener('click', () => switchAuthView('login'));
+
+        // Basic Open / Close Modal Actions
+        openLoginBtn.addEventListener('click', () => {
+            switchAuthView('login'); // reset to login view on fresh open
+            loginModal.classList.remove('hidden');
+        });
+        closeLoginBtn.addEventListener('click', () => loginModal.classList.add('hidden'));
+        loginModal.addEventListener('click', (e) => {
+            if(e.target === loginModal) loginModal.classList.add('hidden');
+        });
+
+        // Radio Buttons Interaction for Roles
+        const rUser = document.getElementById('roleUser');
+        const rAdmin = document.getElementById('roleAdmin');
+        const labelUser = document.getElementById('role-user-label');
+        const labelAdmin = document.getElementById('role-admin-label');
+
+        rUser.addEventListener('change', () => {
+            labelUser.className = "border border-emerald-600 bg-emerald-50/50 p-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition select-none";
+            labelAdmin.className = "border border-gray-200 bg-gray-50 p-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition select-none";
+            labelAdmin.querySelector('span').className = "text-xs font-medium text-gray-600";
+            labelUser.querySelector('span').className = "text-xs font-bold text-emerald-950";
+        });
+
+        rAdmin.addEventListener('change', () => {
+            labelAdmin.className = "border border-emerald-600 bg-emerald-50/50 p-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition select-none";
+            labelUser.className = "border border-gray-200 bg-gray-50 p-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition select-none";
+            labelUser.querySelector('span').className = "text-xs font-medium text-gray-600";
+            labelAdmin.querySelector('span').className = "text-xs font-bold text-emerald-950";
+        });
+
+        // Form Submit: Login
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const role = document.querySelector('input[name="loginRole"]:checked').value;
+
+            setLoggedInState(username, role);
+            loginModal.classList.add('hidden');
+            alert(`Berhasil Masuk! Anda sekarang aktif sebagai ${username} (${role}) di prototype website ini.`);
+        });
+
+        // Form Submit: Register
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPass = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirmPass) {
+                alert("Kesalahan: Kata sandi dan konfirmasi kata sandi tidak cocok!");
+                return;
+            }
+
+            alert(`Registrasi Berhasil! Akun simulasi atas nama "${name}" sukses dibuat. Mengalihkan Anda untuk masuk...`);
+            
+            // Auto fill username form & switch to login view
+            document.getElementById('loginUsername').value = name;
+            switchAuthView('login');
+        });
+
+        // Form Submit: Forgot Password
+        forgotForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+            alert(`Tautan Pemulihan Dikirim! Sistem telah mengirim instruksi pengaturan ulang kata sandi ke email: ${email} (Simulasi Prototype).`);
+            switchAuthView('login');
+        });
+
+        // Helper: Ubah UI Navbar setelah sukses login
+        function setLoggedInState(username, role) {
+            navUserZone.innerHTML = `
+                <div class="flex items-center gap-1.5 bg-emerald-800 text-white text-xs font-bold pl-2.5 pr-3 py-2 rounded-xl border border-emerald-900 shadow-sm">
+                    <i class="fa-solid fa-circle-user text-sm text-emerald-300"></i>
+                    <div class="flex flex-col text-left leading-none">
+                        <span class="truncate max-w-[80px]">${username}</span>
+                        <span class="text-[8px] text-emerald-200 font-medium">${role}</span>
+                    </div>
+                    <button id="logout-btn" class="ml-1 text-[10px] text-emerald-300 hover:text-white transition focus:outline-none" title="Keluar Akun">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            `;
+
+            // Auto mengisi nama pelapor di form input laporan
+            const reporterField = document.getElementById('reporterName');
+            if(reporterField) reporterField.value = username;
+
+            // Re-bind click event untuk logout button baru
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                location.reload();
+            });
+        }
+
+        // --- 2. MOBILE MENU TOGGLER ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- 3. FAQ ACCORDION LOGIC ---
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                if(content.classList.contains('hidden')) {
+                    icon.className = 'fa-solid fa-plus text-emerald-700 text-xs';
+                } else {
+                    icon.className = 'fa-solid fa-minus text-emerald-700 text-xs';
+                }
+            });
+        });
+
+        // --- 4. FORM SUBMISSION SIMULATION ---
+        const reportForm = document.getElementById('reportForm');
+        const tableBody = document.getElementById('tableBody');
+        const totalCount = document.getElementById('totalCount');
+
+        reportForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const locationInput = document.getElementById('incidentLocation').value;
+            const categoryInput = document.getElementById('wasteCategory').value;
+
+            const newRow = document.createElement('tr');
+            newRow.className = 'bg-emerald-50/50 transition-all duration-500';
+            newRow.innerHTML = `
+                <td class="p-3 font-bold">${locationInput}</td>
+                <td class="p-3 text-gray-400">${categoryInput}</td>
+                <td class="p-3 text-right"><span class="bg-blue-50 text-blue-700 px-2 py-1 rounded-md text-[10px] font-bold">Masuk</span></td>
+            `;
+            tableBody.insertBefore(newRow, tableBody.firstChild);
+
+            totalCount.innerText = parseInt(totalCount.innerText) + 1;
+
+            reportForm.reset();
+            alert('Sukses! Simulasi laporan berhasil dikirim dan ditambahkan ke Dashboard.');
+            
+            document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
